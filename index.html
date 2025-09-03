@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garri Galaxy – Buy Quality Garri</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffdd00, #ff6a00);
+      color: #333;
+      overflow-x: hidden;
+    }
+    header {
+      background: #ff6a00;
+      padding: 1rem;
+      text-align: center;
+      color: white;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    nav {
+      margin-top: .5rem;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+      gap: 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 1rem;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card h3 {
+      margin: 0.5rem 0;
+    }
+    .card p {
+      font-size: 0.9rem;
+    }
+    .btn {
+      background: #ff6a00;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #e65500;
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    #cart {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffdd00;
+      color: #333;
+      padding: 1rem;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Garri Galaxy</h1>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="products" class="products">
+    <div class="card">
+      <h3>Ijebu Garri</h3>
+      <p>Crispy, slightly sour, perfect for soaking.</p>
+      <button class="btn" onclick="addToCart('Ijebu Garri')">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>White Garri</h3>
+      <p>Smooth texture, perfect for Eba.</p>
+      <button class="btn" onclick="addToCart('White Garri')">Add to Cart</button>
+    </div>
+    <div class="card">
+      <h3>Yellow Garri</h3>
+      <p>Fortified with Vitamin A, bright and healthy.</p>
+      <button class="btn" onclick="addToCart('Yellow Garri')">Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Garri Galaxy | Delicious energy in every cup</p>
+  </footer>
+
+  <div id="cart" onclick="showCart()">🛒 <span id="cartCount">0</span></div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(product) {
+      cart.push(product);
+      document.getElementById('cartCount').innerText = cart.length;
+      alert(product + ' added to cart!');
+    }
+
+    function showCart() {
+      if(cart.length === 0) {
+        alert('Your cart is empty!');
+      } else {
+        alert('Your cart contains:\n' + cart.join('\n'));
+      }
+    }
+  </script>
+</body>
+</html>
